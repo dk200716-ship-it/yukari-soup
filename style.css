@@ -1,0 +1,293 @@
+:root {
+  --bg: #fff7ee;
+  --card: #fffdf9;
+  --text: #3c2a1f;
+  --muted: #7d6657;
+  --accent: #d97845;
+  --accent2: #f2b66d;
+  --line: #ead9c8;
+  --good: #4f8f5f;
+  --bad: #c45645;
+  --shadow: 0 12px 28px rgba(104, 68, 38, .12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+  background:
+    radial-gradient(circle at top left, #ffe1bf 0, transparent 34%),
+    var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.app-header {
+  padding: 18px 18px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 247, 238, .92);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+  border-bottom: 1px solid rgba(234, 217, 200, .7);
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+}
+
+h3 {
+  margin: 0 0 10px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 0 14px 32px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  position: sticky;
+  top: 73px;
+  background: rgba(255, 247, 238, .94);
+  padding: 8px 0;
+  z-index: 4;
+}
+
+.tabs button {
+  font-size: 14px;
+  padding: 11px 4px;
+  border-radius: 18px;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: #fff;
+  color: var(--text);
+  border-radius: 18px;
+  padding: 13px 16px;
+  box-shadow: 0 2px 0 rgba(60, 42, 31, .09);
+  min-height: 48px;
+}
+
+button.active,
+button.primary {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+button.ghost {
+  background: #fff4e8;
+  color: #8a4a25;
+}
+
+button.danger {
+  color: white;
+  background: var(--bad);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  background: linear-gradient(135deg, #fffdf9, #fff0df);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  background: white;
+  color: var(--text);
+  min-height: 52px;
+  margin: 6px 0 12px;
+}
+
+textarea {
+  min-height: 160px;
+}
+
+.item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 14px;
+  margin: 10px 0;
+  box-shadow: 0 8px 20px rgba(104, 68, 38, .08);
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.item-title {
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.meta,
+.note {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.qty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #fff0df;
+  color: #8a4a25;
+  font-size: 13px;
+  margin: 4px 4px 0 0;
+}
+
+.badge.good {
+  background: #eaf7ee;
+  color: var(--good);
+}
+
+.badge.bad {
+  background: #fde9e5;
+  color: var(--bad);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+  min-width: 110px;
+}
+
+.shopping-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopping-check input {
+  width: 24px;
+  height: 24px;
+  min-height: auto;
+  margin: 0;
+}
+
+dialog {
+  width: min(94vw, 560px);
+  border: 0;
+  border-radius: 26px;
+  padding: 18px;
+  color: var(--text);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(60, 42, 31, .35);
+}
+
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0;
+}
+
+@media print {
+  .app-header,
+  .tabs,
+  button,
+  select,
+  input,
+  textarea {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    font-size: 14px;
+  }
+
+  .panel {
+    display: block;
+  }
+
+  .card,
+  .item {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
