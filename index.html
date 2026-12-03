@@ -1,1 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ゆかりちゃんのスープ食堂</title>
+  <meta name="theme-color" content="#d97845" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="スープ食堂" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Recolte soup planner</p>
+      <h1>ゆかりちゃんのスープ食堂</h1>
+    </div>
+    <button id="installHelpBtn" class="ghost">ホーム追加</button>
+  </header>
 
+  <main>
+    <nav class="tabs">
+      <button data-tab="today" class="active">今日</button>
+      <button data-tab="stock">在庫</button>
+      <button data-tab="recipes">レシピ</button>
+      <button data-tab="shopping">買い物</button>
+      <button data-tab="week">週間</button>
+      <button data-tab="settings">設定</button>
+    </nav>
+
+    <section id="today" class="panel active">
+      <div class="card hero">
+        <h2>今日のスープ</h2>
+        <select id="todayRecipe"></select>
+        <button id="cookBtn" class="primary">調理完了・在庫を減らす</button>
+        <button id="printRecipeBtn">レシピを印刷</button>
+        <div id="todayNeed" class="note"></div>
+      </div>
+    </section>
+
+    <section id="stock" class="panel">
+      <div class="section-head">
+        <h2>在庫管理</h2>
+        <button id="addIngredientBtn">食材追加</button>
+      </div>
+      <div id="stockList"></div>
+    </section>
+
+    <section id="recipes" class="panel">
+      <div class="section-head">
+        <h2>レシピ</h2>
+        <button id="addRecipeBtn">レシピ追加</button>
+      </div>
+      <div id="recipeList"></div>
+    </section>
+
+    <section id="shopping" class="panel">
+      <div class="section-head">
+        <h2>買い物リスト</h2>
+        <button id="printShoppingBtn">印刷</button>
+      </div>
+      <div class="card">
+        <label>店舗で絞り込み</label>
+        <select id="shopFilter">
+          <option value="all">すべて</option>
+          <option>業務スーパー</option>
+          <option>ロピア</option>
+          <option>西友</option>
+          <option>サミット</option>
+        </select>
+      </div>
+      <div id="shoppingList"></div>
+    </section>
+
+    <section id="week" class="panel">
+      <h2>週間献立</h2>
+      <div id="weekPlan"></div>
+      <button id="calcWeekBtn" class="primary">献立から買い物リスト更新</button>
+    </section>
+
+    <section id="settings" class="panel">
+      <h2>設定・バックアップ</h2>
+      <div class="card">
+        <button id="backupBtn">バックアップを書き出す</button>
+        <textarea id="backupText" placeholder="ここにバックアップJSONが表示されます"></textarea>
+        <button id="restoreBtn">貼り付けたバックアップから復元</button>
+      </div>
+      <div class="card">
+        <h3>店舗追加</h3>
+        <input id="newStoreName" placeholder="例：オーケー" />
+        <button id="addStoreBtn">店舗を追加</button>
+      </div>
+      <div class="card">
+        <h3>使い方</h3>
+        <p>SafariまたはChromeで開き、共有ボタンから「ホーム画面に追加」を選ぶとアプリ風に使えます。データは端末内に保存され、外部送信しません。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm">
+      <h2 id="dialogTitle">編集</h2>
+      <div id="dialogBody"></div>
+      <menu>
+        <button value="cancel">キャンセル</button>
+        <button id="dialogSaveBtn" value="default" class="primary">保存</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
